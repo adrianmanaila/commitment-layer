@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Commitment Layer Audit Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel input-panel">
+      <h1>Commitment Layer</h1>
+      <p class="subtitle">Anti-S2PI audit console &mdash; answer geometry &ne; truth verification</p>
+
+      <textarea id="message" placeholder="Ask a question…"></textarea>
+
+      <div class="controls-row">
+        <label>
+          S2PI threshold
+          <input id="threshold" type="number" step="0.1" placeholder="optional" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="submit">Submit</button>
+        <button id="reset" class="secondary">Reset session</button>
+      </div>
+
+      <h2>Answer</h2>
+      <pre id="answer" class="answer-box"><em>Submit a question to see the response.</em></pre>
+    </section>
+
+    <section class="panel audit-panel">
+      <h2>Audit Geometry</h2>
+
+      <div class="cards">
+        <div class="card"><span>S2PI</span><strong id="s2pi">&mdash;</strong></div>
+        <div class="card"><span>Risk</span><strong id="risk">&mdash;</strong></div>
+        <div class="card"><span>ADQ</span><strong id="adq">&mdash;</strong></div>
+        <div class="card"><span>ARS</span><strong id="ars">&mdash;</strong></div>
+      </div>
+      <div class="cards">
+        <div class="card"><span>Confidence</span><strong id="confidence">&mdash;</strong></div>
+        <div class="card"><span>Offloading</span><strong id="offloading">&mdash;</strong></div>
+        <div class="card"><span>Claim risk</span><strong id="claim-risk">&mdash;</strong></div>
+        <div class="card"><span>Schema</span><strong id="schema">&mdash;</strong>
+          <div id="schema-violations" class="schema-fail hidden"></div></div>
+      </div>
+
+      <div class="s2pi-legend">
+        S2PI risk bands: low &lt; 0.8 &middot; moderate 0.8&ndash;1.5 &middot; high &ge; 1.5.
+        Lower is better when ARS is adequate.
+      </div>
+
+      <div id="ars-warning" class="warning hidden">
+        <strong>Reconstruction support: weak</strong>
+        <p>Low S2PI does not mean strong answer. Check ARS and verifiable evidence.</p>
+      </div>
+
+      <div id="reconciliation-box" class="hidden">
+        <span id="reconciliation-type"></span>
+        <span id="contradiction-method" class="method-tag"></span>
+        <p id="reconciliation-text"></p>
+      </div>
+
+      <h3>Verdict</h3>
+      <p id="verdict" class="verdict-text"></p>
+
+      <div class="cols">
+        <div>
+          <h3>Assumptions</h3>
+          <ul id="assumptions"></ul>
+        </div>
+        <div>
+          <h3>Evidence</h3>
+          <ul id="evidence"></ul>
+        </div>
+      </div>
+      <div class="cols">
+        <div>
+          <h3>Uncertainty</h3>
+          <ul id="uncertainty"></ul>
+        </div>
+        <div>
+          <h3>Falsifiers</h3>
+          <ul id="falsifiers"></ul>
+        </div>
+      </div>
+
+      <h3>Ledger <span id="ledger-summary" class="ledger-summary"></span></h3>
+      <details>
+        <summary>Show full ledger</summary>
+        <pre id="ledger" class="code-block"><em>No turns yet.</em></pre>
+      </details>
+
+      <details>
+        <summary>Raw model output</summary>
+        <pre id="raw-output" class="code-block"></pre>
+      </details>
+
+      <details>
+        <summary>Raw geometry JSON</summary>
+        <pre id="raw-geometry" class="code-block"></pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

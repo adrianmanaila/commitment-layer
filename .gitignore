@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+.env.*
+
+# Secrets
+*_KEY=
+*_key=
+*_API_KEY=
+*_api_key=
+
+# Data / traces
+*.db
+*.sqlite
+*.sqlite3
+commitments.db*
+live_traces*.jsonl
+calibration_traces*.jsonl
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Trace data files
+*.jsonl
+
+# Test caches
+.pytest_cache/
+# Build artifacts
+*.egg-info/
+build/
+dist/

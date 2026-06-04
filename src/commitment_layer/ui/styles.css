@@ -1,0 +1,309 @@
+/* ------------------------------------------------------------------ */
+/* Commitment Layer Audit Console — v0.4.1                         */
+/* Rule: Do not make the UI prettier than the audit.               */
+/*       The audit is the product.                                 */
+/* ------------------------------------------------------------------ */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f4f5;
+  color: #1a1a1a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+h1 { font-size: 20px; }
+h2 { font-size: 16px; margin-top: 16px; }
+h3 { font-size: 13px; margin-top: 12px; color: #555; }
+
+.subtitle {
+  color: #777;
+  font-size: 12px;
+  margin: -4px 0 16px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 16px;
+  padding: 16px;
+  height: 100vh;
+  box-sizing: border-box;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* --- Input panel --- */
+
+textarea {
+  width: 100%;
+  height: 140px;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 13px;
+  padding: 10px 12px;
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+
+.controls-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+.controls-row label {
+  font-size: 12px;
+  color: #555;
+}
+
+.controls-row input {
+  margin-left: 6px;
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid #d4d4d8;
+  border-radius: 4px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button {
+  padding: 8px 18px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid #6366f1;
+  border-radius: 6px;
+  background: #6366f1;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #fff;
+  color: #1a1a1a;
+  border-color: #d4d4d8;
+}
+
+button:hover { opacity: 0.9; }
+
+.answer-box {
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 13px;
+  white-space: pre-wrap;
+  min-height: 80px;
+}
+
+/* --- Cards --- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.card {
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fafafa;
+}
+
+.card span {
+  display: block;
+  color: #888;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.card strong {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.schema-fail {
+  font-size: 10px;
+  color: #ef4444;
+  margin-top: 4px;
+  word-break: break-word;
+}
+
+/* --- S2PI legend --- */
+
+.s2pi-legend {
+  font-size: 11px;
+  color: #888;
+  margin: 6px 0 2px;
+  padding: 6px 8px;
+  background: #fafafa;
+  border-radius: 4px;
+  border: 1px solid #eee;
+}
+
+/* --- ARS warning --- */
+
+#ars-warning {
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+#ars-warning strong {
+  color: #b45309;
+}
+
+/* --- Verdict --- */
+
+.verdict-text {
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* --- Lists --- */
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul li {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+ul li.empty { color: #aaa; font-style: italic; }
+
+/* --- Reconciliation variants --- */
+
+.warning {
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #fffbeb;
+  margin-top: 12px;
+}
+
+.warning strong {
+  display: block;
+  font-size: 12px;
+  color: #92400e;
+  margin-bottom: 4px;
+}
+
+.warning p {
+  margin: 0;
+  font-size: 12px;
+  color: #7a5c0a;
+}
+
+.alert-contradicted { border-color: #ef4444; background: #fef2f2; }
+.alert-contradicted strong { color: #991b1b; }
+.alert-contradicted p { color: #7f1d1d; }
+
+.alert-narrowed { border-color: #3b82f6; background: #eff6ff; }
+.alert-narrowed strong { color: #1e40af; }
+.alert-narrowed p { color: #1e3a5f; }
+
+.alert-expanded { border-color: #10b981; background: #ecfdf5; }
+.alert-expanded strong { color: #065f46; }
+.alert-expanded p { color: #064e3b; }
+
+.alert-unrelated { border-color: #9ca3af; background: #f9fafb; }
+.alert-unrelated strong { color: #4b5563; }
+.alert-unrelated p { color: #6b7280; }
+
+#reconciliation-type {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.method-tag {
+  font-size: 10px;
+  color: #888;
+  margin-left: 8px;
+}
+
+/* --- Ledger --- */
+
+.ledger-summary {
+  font-size: 11px;
+  color: #888;
+  font-weight: normal;
+  margin-left: 6px;
+}
+
+.code-block {
+  background: #f0f0f0;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 11px;
+  font-family: "SF Mono", "Consolas", monospace;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  min-height: 40px;
+}
+
+details {
+  margin-top: 12px;
+}
+
+details summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: #6366f1;
+}
+
+/* --- Utility --- */
+
+.hidden { display: none; }
+
+em { color: #999; }
