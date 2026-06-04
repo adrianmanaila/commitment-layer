@@ -3,8 +3,7 @@
 **Version 1.0 — Demo/Release Candidate**
 
 Anti-S2PI middleware. Sits between LLM inference and the user interface. Enforces answer architecture, scores S2PI, maintains commitment ledger across turns.
-
-Not a model. Not fine-tuning. Stateful middleware that makes **answer geometry inspectable**.
+Stateful middleware that makes **answer geometry inspectable**.
 
 ---
 
